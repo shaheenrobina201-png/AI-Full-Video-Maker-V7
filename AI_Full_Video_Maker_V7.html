@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Full Video Maker V7</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d33;--line:#2b3858;--text:#f4f7ff;--muted:#aab6d3;--accent:#6c8cff;--green:#36c995}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b2c57 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;padding:20px}
+main{max-width:760px;margin:0 auto}.top{text-align:center;padding:24px 10px}.logo{font-size:38px}.top h1{font-size:27px;margin:8px 0}.top p{color:var(--muted);margin:0}
+.card{background:rgba(21,29,51,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
+label{display:block;font-weight:700;margin:0 0 10px}textarea,select,input{width:100%;background:#0c1428;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
+textarea{min-height:130px;resize:vertical}select{margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+button{width:100%;border:0;border-radius:12px;padding:15px;font:700 16px inherit;cursor:pointer;background:linear-gradient(110deg,#6485ff,#8b62ed);color:white;margin-top:16px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.status{color:var(--muted);line-height:1.7;white-space:pre-wrap}.small{font-size:13px;color:var(--muted);line-height:1.7}
+video{width:100%;border-radius:12px;margin-top:12px;background:#05070d}
+a{color:#a9bdff;word-break:break-all}.pill{display:inline-block;background:#173c36;color:#8df0c9;padding:5px 10px;border-radius:99px;font-size:12px}
+@media(max-width:560px){body{padding:12px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo">🎬🤖</div>
+    <h1>AI Full Video Maker V7</h1>
+    <p>اپنا ویڈیو آئیڈیا لکھیں اور ویڈیو جنریشن شروع کریں</p>
+  </header>
+
+  <section class="card">
+    <span class="pill">V7 Backend Connected</span>
+    <div class="small" style="margin-top:10px">یہ ابتدائی فرنٹ اینڈ ہے۔ فی الحال یہ ایک prompt کے ذریعے ایک ویڈیو جنریشن جاب بھیجتا ہے۔ مکمل کئی مناظر، اردو وائس، میوزک اور ایڈیٹنگ ابھی اس ورژن میں شامل نہیں۔</div>
+  </section>
+
+  <section class="card">
+    <label for="prompt">ویڈیو کا آئیڈیا / Prompt</label>
+    <textarea id="prompt" placeholder="مثال: A cute 3D cartoon robot exploring a magical colorful forest, cinematic lighting..."></textarea>
+    <div class="grid">
+      <div>
+        <label for="ratio">ویڈیو کا سائز</label>
+        <select id="ratio"><option value="9:16">عمودی 9:16 (Shorts)</option><option value="16:9">چوڑا 16:9 (YouTube)</option><option value="1:1">مربع 1:1</option></select>
+      </div>
+      <div>
+        <label for="duration">دورانیہ</label>
+        <select id="duration"><option value="5">5 سیکنڈ</option><option value="8">8 سیکنڈ</option><option value="10">10 سیکنڈ</option></select>
+      </div>
+    </div>
+    <button id="generate">ویڈیو بنانا شروع کریں</button>
+  </section>
+
+  <section class="card">
+    <label>جنریشن کی صورتحال</label>
+    <div id="status" class="status">ابھی کوئی جاب شروع نہیں ہوئی۔</div>
+    <div id="result"></div>
+  </section>
+  <p class="small">نوٹ: ویڈیو ماڈل کی دستیابی، قبول شدہ دورانیہ اور لاگت Fal AI اکاؤنٹ اور ماڈل کی حدود پر منحصر ہے۔</p>
+</main>
+<script>
+const API_BASE = "https://ai-full-video-maker-v7-79ee3.containers.snapdeploy.app";
+const statusBox = document.getElementById("status");
+const resultBox = document.getElementById("result");
+const button = document.getElementById("generate");
+
+function findVideoUrl(obj, depth=0) {
+  if (!obj || depth > 5) return "";
+  if (typeof obj === "string") return /^https?:\/\/.+\.(mp4|webm)(\?.*)?$/i.test(obj) ? obj : "";
+  if (Array.isArray(obj)) { for (const v of obj) { const found=findVideoUrl(v,depth+1); if(found)return found; } return ""; }
+  if (typeof obj === "object") {
+    for (const key of ["video_url","url"]) if (typeof obj[key] === "string" && /^https?:\/\//.test(obj[key])) return obj[key];
+    for (const key of ["video","videos","output","result","data"]) if (obj[key]) { const found=findVideoUrl(obj[key],depth+1); if(found)return found; }
+  }
+  return "";
+}
+async function poll(jobId) {
+  for (let i=0;i<90;i++) {
+    await new Promise(r=>setTimeout(r,4000));
+    const response=await fetch(`${API_BASE}/api/status/${encodeURIComponent(jobId)}`);
+    const data=await response.json();
+    statusBox.textContent=`جاب کی صورتحال: ${data.status || data.state || "چیک ہو رہی ہے"}\n${JSON.stringify(data,null,2)}`;
+    const videoUrl=findVideoUrl(data);
+    if(videoUrl){
+      resultBox.innerHTML="";
+      const video=document.createElement("video"); video.controls=true; video.src=videoUrl;
+      const link=document.createElement("a"); link.href=videoUrl; link.target="_blank"; link.rel="noopener"; link.textContent="ویڈیو کھولیں / محفوظ کریں";
+      resultBox.append(video,link); return;
+    }
+    const state=String(data.status||data.state||"").toLowerCase();
+    if(["failed","error","cancelled"].includes(state)) throw new Error(JSON.stringify(data));
+  }
+  throw new Error("ویڈیو کی صورتحال معلوم کرنے میں وقت ختم ہو گیا۔ بعد میں دوبارہ چیک کریں۔");
+}
+button.addEventListener("click", async()=>{
+  const prompt=document.getElementById("prompt").value.trim();
+  if(!prompt){statusBox.textContent="پہلے ویڈیو کا آئیڈیا لکھیں۔";return;}
+  button.disabled=true; resultBox.innerHTML=""; statusBox.textContent="درخواست سرور کو بھیجی جا رہی ہے...";
+  try{
+    const response=await fetch(`${API_BASE}/api/generate`,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt,aspect_ratio:document.getElementById("ratio").value,duration:Number(document.getElementById("duration").value)})
+    });
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||data.message||JSON.stringify(data));
+    const jobId=data.job_id||data.request_id||data.id;
+    if(!jobId){
+      const videoUrl=findVideoUrl(data);
+      if(videoUrl){const video=document.createElement("video");video.controls=true;video.src=videoUrl;resultBox.append(video);statusBox.textContent="ویڈیو تیار ہے۔";return;}
+      throw new Error("سرور نے job ID نہیں بھیجی۔ جواب: "+JSON.stringify(data));
+    }
+    statusBox.textContent="جاب بن گئی ہے۔ ویڈیو کی صورتحال چیک ہو رہی ہے...";
+    await poll(jobId);
+  }catch(err){statusBox.textContent="خرابی: "+err.message+"\nاگر مسئلہ برقرار رہے تو یہ پیغام مجھے بھیجیں۔";}
+  finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>
