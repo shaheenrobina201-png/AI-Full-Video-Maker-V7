@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-full-video-maker-v7
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: FAL_KEY
+        sync: false
+      - key: FAL_VIDEO_MODEL
+        value: fal-ai/ovi
+      - key: NODE_VERSION
+        value: 20
