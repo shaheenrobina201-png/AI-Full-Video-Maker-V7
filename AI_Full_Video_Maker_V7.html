@@ -1,117 +1,56 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Full Video Maker V7</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>AI Full Video Maker V7</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d33;--line:#2b3858;--text:#f4f7ff;--muted:#aab6d3;--accent:#6c8cff;--green:#36c995}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b2c57 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;padding:20px}
-main{max-width:760px;margin:0 auto}.top{text-align:center;padding:24px 10px}.logo{font-size:38px}.top h1{font-size:27px;margin:8px 0}.top p{color:var(--muted);margin:0}
-.card{background:rgba(21,29,51,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
-label{display:block;font-weight:700;margin:0 0 10px}textarea,select,input{width:100%;background:#0c1428;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
-textarea{min-height:130px;resize:vertical}select{margin-top:7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-button{width:100%;border:0;border-radius:12px;padding:15px;font:700 16px inherit;cursor:pointer;background:linear-gradient(110deg,#6485ff,#8b62ed);color:white;margin-top:16px}
-button:disabled{opacity:.55;cursor:not-allowed}
-.status{color:var(--muted);line-height:1.7;white-space:pre-wrap}.small{font-size:13px;color:var(--muted);line-height:1.7}
-video{width:100%;border-radius:12px;margin-top:12px;background:#05070d}
-a{color:#a9bdff;word-break:break-all}.pill{display:inline-block;background:#173c36;color:#8df0c9;padding:5px 10px;border-radius:99px;font-size:12px}
-@media(max-width:560px){body{padding:12px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}}
-</style>
-</head>
-<body>
-<main>
-  <header class="top">
-    <div class="logo">🎬🤖</div>
-    <h1>AI Full Video Maker V7</h1>
-    <p>اپنا ویڈیو آئیڈیا لکھیں اور ویڈیو جنریشن شروع کریں</p>
-  </header>
-
-  <section class="card">
-    <span class="pill">V7 Backend Connected</span>
-    <div class="small" style="margin-top:10px">یہ ابتدائی فرنٹ اینڈ ہے۔ فی الحال یہ ایک prompt کے ذریعے ایک ویڈیو جنریشن جاب بھیجتا ہے۔ مکمل کئی مناظر، اردو وائس، میوزک اور ایڈیٹنگ ابھی اس ورژن میں شامل نہیں۔</div>
-  </section>
-
-  <section class="card">
-    <label for="prompt">ویڈیو کا آئیڈیا / Prompt</label>
-    <textarea id="prompt" placeholder="مثال: A cute 3D cartoon robot exploring a magical colorful forest, cinematic lighting..."></textarea>
-    <div class="grid">
-      <div>
-        <label for="ratio">ویڈیو کا سائز</label>
-        <select id="ratio"><option value="9:16">عمودی 9:16 (Shorts)</option><option value="16:9">چوڑا 16:9 (YouTube)</option><option value="1:1">مربع 1:1</option></select>
-      </div>
-      <div>
-        <label for="duration">دورانیہ</label>
-        <select id="duration"><option value="5">5 سیکنڈ</option><option value="8">8 سیکنڈ</option><option value="10">10 سیکنڈ</option></select>
-      </div>
-    </div>
-    <button id="generate">ویڈیو بنانا شروع کریں</button>
-  </section>
-
-  <section class="card">
-    <label>جنریشن کی صورتحال</label>
-    <div id="status" class="status">ابھی کوئی جاب شروع نہیں ہوئی۔</div>
-    <div id="result"></div>
-  </section>
-  <p class="small">نوٹ: ویڈیو ماڈل کی دستیابی، قبول شدہ دورانیہ اور لاگت Fal AI اکاؤنٹ اور ماڈل کی حدود پر منحصر ہے۔</p>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#121b30;--line:#293957;--text:#f3f6ff;--muted:#9eacc8;--accent:#7894ff}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:radial-gradient(ellipse at 15% 0%,#1b2d58,transparent 38%),#080d1b;color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+main{max-width:950px;margin:auto}header{text-align:center;padding:24px 10px}.logo{font-size:40px}h1{font-size:clamp(25px,5vw,36px);margin:8px 0}header p,.muted,.hint{color:var(--muted)}header p{margin:0}
+.card{background:#121b30;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 15px 40px #0003}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}h2{font-size:18px;margin:0}label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
+input,select,textarea{width:100%;background:#091226;color:var(--text);border:1px solid #2b3c5d;border-radius:11px;padding:13px;font:inherit}
+textarea{min-height:140px;resize:vertical;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+button{border:0;border-radius:11px;padding:13px 16px;font:700 14px inherit;cursor:pointer;color:white;background:linear-gradient(110deg,#6485ff,#9465e9)}
+button:disabled{opacity:.5;cursor:not-allowed}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{background:#0b1428;border:1px solid var(--line);color:#b9c6e2}.tab.active{background:linear-gradient(110deg,#526fe5,#8258d6);color:white}
+.primary{width:100%;margin-top:18px;padding:16px;font-size:16px}.secondary{background:#1a2945;border:1px solid #35496d}
+.badge{font-size:11px;color:#9df1d2;background:#12382f;border:1px solid #205d4c;padding:6px 10px;border-radius:99px}
+.hint,.muted{font-size:12px;line-height:1.65}.notice{border:1px solid #66502c;background:#2b2114;color:#f7d6a2;border-radius:11px;padding:12px;margin-top:14px;font-size:12px;line-height:1.65}
+.status{color:#c5d1e9;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}video{width:100%;max-height:460px;border-radius:12px;margin-top:14px;background:#03060d}a{color:#b9caff;display:inline-block;margin-top:10px;overflow-wrap:anywhere}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px}.checks label{display:flex;align-items:center;font-weight:500}.checks input{width:auto;margin-right:7px;accent-color:#7894ff}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.feature{background:#0c1529;border:1px solid var(--line);border-radius:11px;padding:12px}.feature b{display:block;font-size:13px}.feature span{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}@media(max-width:650px){body{padding:10px}.card{padding:15px}.grid,.three,.features{grid-template-columns:1fr}.cardhead{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main>
+<header><div class="logo">🎬🤖</div><div class="muted">CREATE • ANIMATE • EDIT</div><h1>AI Full Video Maker V7</h1><p>Turn your ideas into videos with AI-powered creation tools.</p></header>
+<section class="card">
+<div class="cardhead"><h2>Video Creation Studio</h2><span class="badge">Backend Connected</span></div>
+<div class="tabs"><button class="tab active" data-tab="text">Text to Video</button><button class="tab" data-tab="image">Image to Video</button><button class="tab" data-tab="edit">Mix & Merge</button></div>
+<div id="textPanel">
+<label for="prompt">Describe Your Video</label><textarea id="prompt" placeholder="Example: A cute 3D cartoon robot explores a magical forest. Cinematic camera movement, beautiful lighting..."></textarea>
+<div class="grid three">
+<div><label for="ratio">Aspect Ratio</label><select id="ratio"><option value="9:16">9:16 — Vertical (Shorts / Reels)</option><option value="16:9">16:9 — Landscape (YouTube)</option><option value="1:1">1:1 — Square</option></select></div>
+<div><label for="duration">Target Video Duration (Seconds)</label><input id="duration" type="number" min="1" max="1200" step="1" value="8"><div class="hint">Enter 1–1200 seconds (up to 20 minutes).</div></div>
+<div><label for="style">Visual Style</label><select id="style"><option>High-quality 3D Cartoon</option><option>Cinematic Realistic</option><option>Anime</option><option>Pixar-inspired 3D</option><option>Clay Animation</option><option>Documentary</option></select></div>
+</div>
+<div class="grid"><div><label for="language">Language</label><select id="language"><option>English</option><option>Urdu</option><option>Arabic</option><option>Spanish</option><option>Hindi</option><option>No Dialogue</option></select></div><div><label for="mood">Mood</label><select id="mood"><option>Bright and cheerful</option><option>Adventure</option><option>Funny</option><option>Dramatic</option><option>Mysterious</option><option>Relaxing</option></select></div></div>
+<div class="grid"><div><label for="characters">Character Consistency Notes</label><input id="characters" placeholder="Describe characters, clothes and appearance"></div><div><label for="world">World / Location Notes</label><input id="world" placeholder="Describe the setting and environment"></div></div>
+<div class="checks"><label><input type="checkbox" disabled> Voice-over (Coming Soon)</label><label><input type="checkbox" disabled> Background Music (Coming Soon)</label><label><input type="checkbox" disabled> Sound Effects (Coming Soon)</label></div>
+<button id="generate" class="primary">✨ Generate Video</button>
+<div class="notice"><b>Duration note:</b> You can set a target project length up to 20 minutes. The connected Fal model may only generate a shorter clip per request. Long videos need multi-scene generation and a video editing engine, which are not connected yet.</div>
+</div>
+<div id="imagePanel" class="hidden"><h3>Image to Video</h3><p class="muted">Upload an image and describe the motion you want.</p><label for="sourceImage">Source Image</label><input id="sourceImage" type="file" accept="image/*"><label for="imagePrompt" style="margin-top:14px">Motion Prompt</label><textarea id="imagePrompt" placeholder="Describe how the subject and camera should move..."></textarea><div class="notice">Image-to-video is not connected to the current backend/model yet.</div><button class="secondary" disabled>Image to Video — Coming Soon</button></div>
+<div id="editPanel" class="hidden"><h3>Mix & Merge Videos</h3><p class="muted">Select clips and plan their order for your final video.</p><label for="clips">Select Video Clips</label><input id="clips" type="file" accept="video/*" multiple><div id="uploadList" class="muted">No clips selected.</div><div class="grid"><div><label for="transition">Transition Style</label><select id="transition"><option>Cut</option><option>Fade</option><option>Dissolve</option><option>Slide</option></select></div><div><label for="exportRatio">Export Aspect Ratio</label><select id="exportRatio"><option>9:16</option><option>16:9</option><option>1:1</option></select></div></div><div class="notice">Actual merging, transitions and MP4 export need a video editing engine that is not connected yet.</div><button class="secondary" disabled>Merge & Export — Coming Soon</button></div>
+</section>
+<section class="card"><div class="cardhead"><h2>Generation Status</h2><span class="badge">Live Job Updates</span></div><div id="status" class="status">Ready. Enter a prompt to start.</div><div id="result"></div></section>
+<section class="card"><h2 style="margin-bottom:14px">Studio Features</h2><div class="features"><div class="feature"><b>AI Story & Scenes</b><span>Planned workflow</span></div><div class="feature"><b>Character Consistency</b><span>Prompt guidance available</span></div><div class="feature"><b>Voice-over</b><span>Integration planned</span></div><div class="feature"><b>Music & Sound FX</b><span>Integration planned</span></div><div class="feature"><b>Video Mixer</b><span>Editing engine planned</span></div><div class="feature"><b>MP4 Export</b><span>When a video is generated</span></div></div></section>
+<p class="muted">Model availability, supported clip duration, queue times and usage costs depend on your provider and account balance.</p>
 </main>
 <script>
-const API_BASE = "https://ai-full-video-maker-v7-79ee3.containers.snapdeploy.app";
-const statusBox = document.getElementById("status");
-const resultBox = document.getElementById("result");
-const button = document.getElementById("generate");
-
-function findVideoUrl(obj, depth=0) {
-  if (!obj || depth > 5) return "";
-  if (typeof obj === "string") return /^https?:\/\/.+\.(mp4|webm)(\?.*)?$/i.test(obj) ? obj : "";
-  if (Array.isArray(obj)) { for (const v of obj) { const found=findVideoUrl(v,depth+1); if(found)return found; } return ""; }
-  if (typeof obj === "object") {
-    for (const key of ["video_url","url"]) if (typeof obj[key] === "string" && /^https?:\/\//.test(obj[key])) return obj[key];
-    for (const key of ["video","videos","output","result","data"]) if (obj[key]) { const found=findVideoUrl(obj[key],depth+1); if(found)return found; }
-  }
-  return "";
-}
-async function poll(jobId) {
-  for (let i=0;i<90;i++) {
-    await new Promise(r=>setTimeout(r,4000));
-    const response=await fetch(`${API_BASE}/api/status/${encodeURIComponent(jobId)}`);
-    const data=await response.json();
-    statusBox.textContent=`جاب کی صورتحال: ${data.status || data.state || "چیک ہو رہی ہے"}\n${JSON.stringify(data,null,2)}`;
-    const videoUrl=findVideoUrl(data);
-    if(videoUrl){
-      resultBox.innerHTML="";
-      const video=document.createElement("video"); video.controls=true; video.src=videoUrl;
-      const link=document.createElement("a"); link.href=videoUrl; link.target="_blank"; link.rel="noopener"; link.textContent="ویڈیو کھولیں / محفوظ کریں";
-      resultBox.append(video,link); return;
-    }
-    const state=String(data.status||data.state||"").toLowerCase();
-    if(["failed","error","cancelled"].includes(state)) throw new Error(JSON.stringify(data));
-  }
-  throw new Error("ویڈیو کی صورتحال معلوم کرنے میں وقت ختم ہو گیا۔ بعد میں دوبارہ چیک کریں۔");
-}
-button.addEventListener("click", async()=>{
-  const prompt=document.getElementById("prompt").value.trim();
-  if(!prompt){statusBox.textContent="پہلے ویڈیو کا آئیڈیا لکھیں۔";return;}
-  button.disabled=true; resultBox.innerHTML=""; statusBox.textContent="درخواست سرور کو بھیجی جا رہی ہے...";
-  try{
-    const response=await fetch(`${API_BASE}/api/generate`,{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({prompt,aspect_ratio:document.getElementById("ratio").value,duration:Number(document.getElementById("duration").value)})
-    });
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error||data.message||JSON.stringify(data));
-    const jobId=data.job_id||data.request_id||data.id;
-    if(!jobId){
-      const videoUrl=findVideoUrl(data);
-      if(videoUrl){const video=document.createElement("video");video.controls=true;video.src=videoUrl;resultBox.append(video);statusBox.textContent="ویڈیو تیار ہے۔";return;}
-      throw new Error("سرور نے job ID نہیں بھیجی۔ جواب: "+JSON.stringify(data));
-    }
-    statusBox.textContent="جاب بن گئی ہے۔ ویڈیو کی صورتحال چیک ہو رہی ہے...";
-    await poll(jobId);
-  }catch(err){statusBox.textContent="خرابی: "+err.message+"\nاگر مسئلہ برقرار رہے تو یہ پیغام مجھے بھیجیں۔";}
-  finally{button.disabled=false;}
-});
-</script>
-</body>
-</html>
+const API_BASE=window.location.origin,statusBox=document.getElementById("status"),resultBox=document.getElementById("result"),generateButton=document.getElementById("generate");
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["text","image","edit"].forEach(id=>document.getElementById(id+"Panel").classList.toggle("hidden",id!==b.dataset.tab));}));
+document.getElementById("clips").addEventListener("change",e=>{const fs=[...e.target.files];document.getElementById("uploadList").textContent=fs.length?fs.map((f,i)=>`${i+1}. ${f.name}`).join("\n"):"No clips selected.";});
+function findVideoUrl(v,d=0){if(!v||d>7)return"";if(typeof v==="string")return /^https?:\/\//i.test(v)?v:"";if(Array.isArray(v)){for(const x of v){const u=findVideoUrl(x,d+1);if(u)return u;}return"";}if(typeof v==="object"){for(const x of Object.values(v)){const u=findVideoUrl(x,d+1);if(u)return u;}}return"";}
+async function poll(id){for(let i=0;i<90;i++){await new Promise(r=>setTimeout(r,4000));const r=await fetch(`${API_BASE}/api/status/${encodeURIComponent(id)}`),d=await r.json();if(!r.ok)throw Error(d.error||`Status request failed (${r.status})`);statusBox.textContent=`Job status: ${d.status||"Checking"}\n${d.error||""}`;const url=findVideoUrl(d);if(url){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=url;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Open / Download Video";resultBox.replaceChildren(v,a);statusBox.textContent="Video generation completed.";return;}if(["failed","error","cancelled"].includes(String(d.status||"").toLowerCase()))throw Error(d.error||JSON.stringify(d));}throw Error("Timed out while checking the job. Please try again later.");}
+generateButton.addEventListener("click",async()=>{const prompt=document.getElementById("prompt").value.trim(),duration=Number(document.getElementById("duration").value);if(!prompt){statusBox.textContent="Please enter a video prompt first.";return;}if(!Number.isInteger(duration)||duration<1||duration>1200){statusBox.textContent="Enter a whole number from 1 to 1200 seconds.";return;}generateButton.disabled=true;resultBox.replaceChildren();statusBox.textContent="Submitting your request...";try{const payload={prompt,aspect_ratio:document.getElementById("ratio").value,duration,settings:{language:document.getElementById("language").value,visual_style:document.getElementById("style").value,mood:document.getElementById("mood").value,character_notes:document.getElementById("characters").value.trim(),world_notes:document.getElementById("world").value.trim()}};const r=await fetch(`${API_BASE}/api/generate`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||d.message||`Request failed (${r.status})`);const id=d.job_id||d.request_id||d.id;if(!id){const url=findVideoUrl(d);if(url){const v=document.createElement("video");v.controls=true;v.src=url;resultBox.append(v);statusBox.textContent="Video is ready.";return;}throw Error("The server did not return a job ID: "+JSON.stringify(d));}statusBox.textContent="Request queued. Waiting for generation...";await poll(id);}catch(e){statusBox.textContent=`Error: ${e.message}`;}finally{generateButton.disabled=false;}});
+</script></body></html>
